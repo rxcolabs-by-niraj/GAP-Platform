@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAP-BioHub Platform - Democratizing Biotech & Pharma Exposure</title>
+    
+    <!-- Google Fonts: Inter for crisp, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration for custom animations & styling presets -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fadeIn': 'fadeIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Global Toast Notification -->
+    <div id="toast" class="fixed top-6 right-6 z-50 transform translate-y-[-20px] opacity-0 transition-all duration-300 pointer-events-none max-w-sm bg-slate-900 border border-emerald-500/30 shadow-2xl rounded-xl p-4 flex gap-3">
+        <div class="bg-emerald-500/10 p-2 rounded-lg text-emerald-400 self-start">
+            <i data-lucide="check-circle-2" class="h-5 w-5"></i>
+        </div>
+        <div>
+            <h4 id="toast-title" class="font-bold text-slate-100 text-sm">Action Completed</h4>
+            <p id="toast-message" class="text-xs text-slate-400 mt-1">Details updated successfully.</p>
+        </div>
+    </div>
+
+    <!-- Global Header -->
+    <header class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-900 px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 opacity-60 blur animate-pulse-slow"></div>
+                <div class="relative bg-slate-950 p-2 rounded-full border border-emerald-500/30">
+                    <i data-lucide="dna" class="h-6 w-6 text-emerald-400"></i>
+                </div>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-emerald-400 bg-clip-text text-transparent">GAP</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">BioHub</span>
+                </div>
+                <p class="text-[10px] text-slate-400 tracking-wider uppercase font-medium">Global Apprenticeship Program</p>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center flex-wrap gap-1 order-3 lg:order-2 w-full lg:w-auto mt-2 lg:mt-0 border-t lg:border-t-0 pt-2 lg:pt-0 border-slate-900">
+            <button onclick="switchTab('concept')" id="tab-concept" class="nav-tab px-4 py-2 text-xs md:text-sm font-medium rounded-lg transition-all bg-slate-800 text-emerald-400 shadow-inner border border-slate-700">
+                Concept Blueprint
+            </button>
+            <button onclick="switchTab('projects')" id="tab-projects" class="nav-tab px-4 py-2 text-xs md:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-900">
+                Project Board
+            </button>
+            <button onclick="switchTab('apply')" id="tab-apply" class="nav-tab px-4 py-2 text-xs md:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-900">
+                Admissions Hub
+            </button>
+            <button onclick="switchTab('interview')" id="tab-interview" class="nav-tab px-4 py-2 text-xs md:text-sm font-medium rounded-lg transition-all relative text-slate-400 hover:text-slate-200 hover:bg-slate-900">
+                AI Interviewer
+                <span class="absolute -top-1 -right-1 flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+            </button>
+            <button onclick="switchTab('company')" id="tab-company" class="nav-tab px-4 py-2 text-xs md:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-900">
+                Host Portal
+            </button>
+            <button onclick="switchTab('community')" id="tab-community" class="nav-tab px-4 py-2 text-xs md:text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-900">
+                Community & Roadmap
+            </button>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div class="flex items-center gap-3 order-2 lg:order-3 ml-auto lg:ml-0">
+            <button onclick="toggleApiKeyModal(true)" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-emerald-400 transition" title="Configure Custom Gemini API Key">
+                <i data-lucide="settings" class="h-5 w-5"></i>
+            </button>
+            <button onclick="switchTab('apply')" class="px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 transition-all shadow-md shadow-emerald-500/10 flex items-center gap-1.5">
+                Apply Now <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Custom API Key Settings Modal -->
+    <div id="api-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl w-full max-w-md shadow-2xl relative">
+            <h3 class="text-lg font-bold flex items-center gap-2 text-slate-100">
+                <i data-lucide="sparkles" class="h-5 w-5 text-emerald-400"></i> Custom Gemini API Configuration
+            </h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                To trigger direct real-time dynamic questions and evaluation parameters, input your Gemini API Key. If left blank, the platform automatically leverages its native procedural simulation engine to construct a seamless mockup!
+            </p>
+            
+            <div class="mt-4">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Gemini API Key</label>
+                <input type="password" id="api-key-input" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 placeholder:text-slate-800 focus:outline-none focus:border-emerald-500 transition text-sm">
+            </div>
+
+            <div class="flex gap-2 justify-end mt-6">
+                <button onclick="saveApiKey()" class="px-4 py-2 text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg transition">
+                    Save Configuration
+                </button>
+                <button onclick="toggleApiKeyModal(false)" class="px-4 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Body -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8">
+
+        <!-- ================= SECTION 1: CONCEPT BLUEPRINT ================= -->
+        <section id="section-concept" class="tab-content space-y-12 animate-fadeIn">
+            <!-- Hero Brand -->
+            <div class="relative overflow-hidden bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800/80 rounded-3xl p-8 lg:p-12">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+                <div class="max-w-3xl space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-medium">
+                        <i data-lucide="rocket" class="h-3.5 w-3.5"></i> Reimagining Internships as Project-Based Contribution
+                    </div>
+                    <h1 class="text-3xl md:text-5xl lg:text-6xl font-black leading-none tracking-tight">
+                        Democratizing Modern <span class="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">Biotech, Pharma, & Health</span> Education
+                    </h1>
+                    <p class="text-sm md:text-base text-slate-300 leading-relaxed font-normal">
+                        Inspired by the Google Summer of Code (GSoC) framework and enriched with field-tested community empathy, the Global Apprenticeship Program (GAP) coordinates dual-mentor project challenges directly inside pharma majors, CDMOs, cutting-edge diagnostic labs, and public health setups.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="switchTab('projects')" class="px-6 py-3 text-xs md:text-sm font-semibold rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 transition flex items-center gap-2 shadow-lg shadow-emerald-500/10">
+                            Explore Project Marketplace <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                        </button>
+                        <button onclick="switchTab('apply')" class="px-6 py-3 text-xs md:text-sm font-semibold rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 transition">
+                            Apply as Apprentice
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Gaps -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-900/60 border border-slate-800/80 p-6 rounded-2xl space-y-4">
+                    <div class="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
+                        <i data-lucide="book-open" class="h-5 w-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-100">Stop Outdated Curriculums</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Industry moves instantly from traditional systems to dynamic AI-assisted design, microfluidic prototyping, and digitized clinical validation pipelines. Classroom theory shouldn't lag years behind.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800/80 p-6 rounded-2xl space-y-4">
+                    <div class="h-10 w-10 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20 flex items-center justify-center">
+                        <i data-lucide="map-pin" class="h-5 w-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-100">Eradicate Exposure Inequality</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Brilliance is evenly distributed; opportunities are not. We actively prioritize and source passionate candidates from Tier-2 and Tier-3 institutions, matching them with modern mentors.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800/80 p-6 rounded-2xl space-y-4">
+                    <div class="h-10 w-10 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center">
+                        <i data-lucide="heart" class="h-5 w-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-100">The Gadchiroli Compassion</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Inspired by deep diagnostic fieldworks. We evaluate applicants on their grit, lived experiences, hunger, and unique community backgrounds over standard institutional metrics.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paradigm Grid: Traditional vs GSoC Biotech Model -->
+            <div class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold flex items-center gap-2"><i data-lucide="sparkles" class="text-emerald-400 h-5 w-5"></i> GSoC-for-Biotech Structural Design</h3>
+                        <p class="text-xs text-slate-400 mt-1">Why GAP-BioHub shifts the dynamic from credential filtering to actual project-focused commitment.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-900 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                            <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span> Traditional Internships
+                        </h4>
+                        <ul class="space-y-3 text-xs text-slate-400">
+                          <li class="flex items-start gap-2">
+                            <span class="text-red-400/80 font-bold">✕</span> <span>Submit static resumes blindly into algorithm filters.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="text-red-400/80 font-bold">✕</span> <span>Assigned standard, manual clerical tasks without validation parameters.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="text-red-400/80 font-bold">✕</span> <span>No custom guidance maps, resulting in high frustration and dropouts.</span>
+                          </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-emerald-950/20 p-5 rounded-xl border border-emerald-500/10 space-y-4">
+                        <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
+                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> GAP-BioHub Model
+                        </h4>
+                        <ul class="space-y-3 text-xs text-slate-300">
+                          <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span> <span>Submit specific, project-based hypothesis execution proposals.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span> <span>Run active hands-on R&D processes mapped to partner organizations' target goals.</span>
+                          </li>
+                          <li class="flex items-start gap-2">
+                            <span class="text-emerald-400 font-bold">✓</span> <span>Co-mentored by one Industry Expert and one Academic/GAP Mentor.</span>
+                          </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Stage System Roadmap -->
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold flex items-center gap-2"><i data-lucide="calendar" class="text-emerald-400 h-5 w-5"></i> The Two-Stage Cohort Journey</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="space-y-3 relative p-5 bg-slate-900/40 rounded-xl border border-slate-800">
+                        <div class="absolute -top-3 left-4 h-6 w-6 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center">1</div>
+                        <h4 class="font-bold text-sm text-slate-200 mt-2">Open Proposals</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Review active challenges, receive support forums, and detail design pathways.</p>
+                    </div>
+
+                    <div class="space-y-3 relative p-5 bg-slate-900/40 rounded-xl border border-slate-800">
+                        <div class="absolute -top-3 left-4 h-6 w-6 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center">2</div>
+                        <h4 class="font-bold text-sm text-slate-200 mt-2">Human Skills bootcamp</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Rigorous group training on active feedback loops, structure, and communication.</p>
+                    </div>
+
+                    <div class="space-y-3 relative p-5 bg-slate-900/40 rounded-xl border border-slate-800">
+                        <div class="absolute -top-3 left-4 h-6 w-6 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center">3</div>
+                        <h4 class="font-bold text-sm text-slate-200 mt-2">Placed Apprenticeship</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">4-12 weeks under coordinated dual managers matching production blueprints.</p>
+                    </div>
+
+                    <div class="space-y-3 relative p-5 bg-slate-900/40 rounded-xl border border-slate-800">
+                        <div class="absolute -top-3 left-4 h-6 w-6 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center">4</div>
+                        <h4 class="font-bold text-sm text-slate-200 mt-2">Demo Day & Graduation</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Open review presentations, peer graduation, and enlistment inside Alumni Mentoring pipelines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: PROJECT BOARD ================= -->
+        <section id="section-projects" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="briefcase" class="text-emerald-400 h-6 w-6"></i> Host Challenges Board</h2>
+                    <p class="text-xs text-slate-400 mt-1">Open organizational requirements. Review specifications, match prerequisites, and draft your core engineering proposal.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-400 font-semibold px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center gap-1.5">
+                        <i data-lucide="filter" class="h-3.5 w-3.5"></i> All Tracks Active
+                    </span>
+                </div>
+            </div>
+
+            <div id="projects-container" class="grid md:grid-cols-2 gap-6">
+                <!-- Project cards loaded dynamically by script -->
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: ADMISSIONS HUB ================= -->
+        <section id="section-apply" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="graduation-cap" class="text-emerald-400 h-6 w-6"></i> Admission Proposal Portal</h2>
+                    <p class="text-xs text-slate-400 mt-1">No standardized testing. Share your story, technical approach, and motivation framework here.</p>
+                </div>
+                <button onclick="autofillForm()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 flex items-center gap-1.5 transition">
+                    ⚡ Autofill Nikhil's Sample Applicant Profile
+                </button>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Application Form -->
+                <form onsubmit="submitApplication(event)" class="lg:col-span-2 space-y-6 bg-slate-900/20 border border-slate-800 p-6 md:p-8 rounded-2xl">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Full Name</label>
+                            <input type="text" id="form-name" required placeholder="Full Name" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Email Address</label>
+                            <input type="email" id="form-email" required placeholder="email@address.com" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Hometown / District</label>
+                            <input type="text" id="form-city" required placeholder="Hometown" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Home State</label>
+                            <input type="text" id="form-state" required placeholder="State" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Institution Category</label>
+                            <select id="form-tier" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm">
+                                <option value="tier-1">Tier-1 Metros (IIT, IISER, AIIMS)</option>
+                                <option value="tier-2">Tier-2 Regional Universities</option>
+                                <option value="tier-3" selected>Tier-3 Rural District Colleges</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Selected Host Project</label>
+                            <select id="form-project-id" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm">
+                                <!-- Dynamic selection option populated by JS -->
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Specialization / Stream</label>
+                            <input type="text" id="form-stream" required placeholder="e.g. Biomedical Eng / Microbiology" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Written Technical Proposal (GSoC-Style)</label>
+                        <p class="text-[10px] text-slate-500 mb-2">Detail how you intend to approach the host challenge. What frameworks, design methods, or chemical workflows will you apply?</p>
+                        <textarea id="form-proposal" required rows="5" placeholder="Formulate your structured hypothesis and implementation methodology..." class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm font-sans"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Your Story / Lived Experience</label>
+                        <p class="text-[10px] text-slate-500 mb-2">Explain the systemic context or structural difficulties you face in your home district, and what drives your pursuit of life sciences.</p>
+                        <textarea id="form-lived-experience" required rows="3" placeholder="Share your personal backgrounds, motivations, and grit indicators..." class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm font-sans"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Academic Credentials & Resume Highlights</label>
+                        <p class="text-[10px] text-slate-500 mb-2">Paste highlights from your resume (skills, course benchmarks, laboratory projects, basic designs).</p>
+                        <textarea id="form-resume" required rows="4" placeholder="EDUCATION: ...&#10;PROJECTS: ...&#10;SKILLS: ..." class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-emerald-500 transition text-sm font-mono"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/10 text-sm">
+                        Submit Technical Proposal & Open Interview <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                    </button>
+                </form>
+
+                <!-- Information Column -->
+                <div class="space-y-6">
+                    <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-4">
+                        <h3 class="font-bold text-sm uppercase tracking-wider text-slate-300">How We Review Candidates</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            GAP-BioHub bypasses traditional rote GPA criteria to find highly dedicated, resilient talent ready to build solutions.
+                        </p>
+                        <ul class="space-y-3 text-xs text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-400 font-bold">✦</span> <span><strong>Proposal Priority:</strong> Demonstrating how you break down problems and detail experiments.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-400 font-bold">✦</span> <span><strong>Lived Experience:</strong> Contextualizing your environment, demonstrating consistency under constraints.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-emerald-400 font-bold">✦</span> <span><strong>AI-Assisted Checkpoints:</strong> Completing interactive diagnostic interviews to showcase logical processes.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-900/30 border border-slate-800/80 p-5 rounded-2xl space-y-3">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <i data-lucide="target" class="h-4 w-4 text-emerald-400"></i> Active Cohort Windows
+                        </h4>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between py-1 border-b border-slate-800/60">
+                                <span class="text-slate-400">Applications Intake</span>
+                                <span class="text-emerald-400 font-semibold">Active</span>
+                            </div>
+                            <div class="flex justify-between py-1 border-b border-slate-800/60">
+                                <span class="text-slate-400">Proposal Screenings</span>
+                                <span class="text-slate-300">Ongoing</span>
+                            </div>
+                            <div class="flex justify-between py-1">
+                                <span class="text-slate-400">Apprenticeships Commencing</span>
+                                <span class="text-slate-300">August 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: AI INTERVIEW SIMULATOR ================= -->
+        <section id="section-interview" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div>
+                <h2 class="text-2xl font-bold flex items-center gap-2"><i data-lucide="brain" class="text-emerald-400 h-6 w-6"></i> AI Diagnostic Screening Simulator</h2>
+                <p class="text-xs text-slate-400 mt-1">
+                    Evaluate your methodology, resilience, values, and environmental problem-solving. Powered by Gemini 3 Flash.
+                </p>
+            </div>
+
+            <div id="interview-idle-state" class="bg-slate-900/60 border border-slate-800 p-8 rounded-2xl max-w-2xl mx-auto text-center space-y-6">
+                <div class="h-14 w-14 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="video" class="h-8 w-8"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-xl font-bold">Validate your Candidate Alignment</h3>
+                    <p class="text-xs text-slate-300">
+                        First, draft and submit your project proposal and profile details in the Admissions Hub. The AI coordinator customizes technical prompts around your specific background, proposal concepts, and regional challenges.
+                    </p>
+                </div>
+
+                <div class="flex gap-4 justify-center">
+                    <button onclick="startInterview()" class="px-6 py-3 text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 rounded-xl transition flex items-center gap-2">
+                        Start AI Interview <i data-lucide="play" class="h-4 w-4"></i>
+                    </button>
+                    <button onclick="switchTab('apply')" class="px-6 py-3 text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl transition">
+                        Configure Proposal Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Chat Interface -->
+            <div id="interview-active-state" class="hidden grid lg:grid-cols-3 gap-6">
+                <!-- Chat Feed -->
+                <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col h-[550px] overflow-hidden">
+                    <div class="bg-slate-950 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Active Diagnostic Session</span>
+                        </div>
+                        <span id="question-counter" class="text-xs text-slate-400 font-mono">Question 1 of 4</span>
+                    </div>
+
+                    <!-- Chat Logs -->
+                    <div id="chat-logs" class="flex-1 p-4 overflow-y-auto space-y-4 text-sm font-sans">
+                        <!-- Dynamic chat content -->
+                    </div>
+
+                    <!-- Input Block -->
+                    <div id="chat-input-block" class="bg-slate-950 border-t border-slate-800 p-4 flex gap-2">
+                        <input type="text" id="chat-user-input" placeholder="Type your structured, thoughtful response..." class="flex-1 bg-slate-900 border border-slate-800 px-4 py-3 rounded-xl focus:outline-none focus:border-emerald-500 text-sm">
+                        <button onclick="sendUserAnswer()" class="p-3 bg-emerald-500 text-slate-950 hover:bg-emerald-400 rounded-xl transition">
+                            <i data-lucide="send" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Evaluation Sidebar -->
+                <div id="report-panel" class="space-y-6">
+                    <!-- Dynamic scoring card injected after finishing the chat -->
+                    <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-4">
+                        <h3 class="font-bold text-sm text-slate-300 uppercase tracking-wider">Evaluation Milestones</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            The AI screens communication metrics, design calculations under technical resource constraints, and active personal drive.
+                        </p>
+                        
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-3">
+                            <div class="flex items-start gap-2 text-xs">
+                                <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong class="text-slate-200 block">Demonstrate Logic Depth</strong>
+                                    <span class="text-slate-500">Do not offer simple dictionary answers; describe step-by-step methods.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2 text-xs">
+                                <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <strong class="text-slate-200 block">Address Resource Limits</strong>
+                                    <span class="text-slate-500">Detail mechanisms that function without electricity, expensive labs, or grid reliance.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: HOST PORTAL ================= -->
+        <section id="section-company" class="tab-content hidden space-y-8 animate-fadeIn">
+            <div class="bg-gradient-to-r from-indigo-950/40 via-slate-900 to-indigo-950/20 border border-slate-800 p-6 md:p-8 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-2 max-w-xl">
+                    <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        Host Partner Portal
+                    </span>
+                    <h2 class="text-2xl font-bold">Collaborative Dual-Manager Operations</h2>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        List open challenges, review apprentice proposals, access AI technical diagnostics, and coordinate milestones with academic advisors.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-4 text-xs font-mono">
+                    <div class="bg-slate-950 px-4 py-3 rounded-xl border border-slate-900">
+                        <span class="text-slate-500 block text-[9px] uppercase tracking-wider font-bold">Active Lab Partners</span>
+                        <span class="text-slate-200 font-semibold text-sm">48 Host Orgs</span>
+                    </div>
+                    <div class="bg-slate-950 px-4 py-3 rounded-xl border border-slate-900">
+                        <span class="text-slate-500 block text-[9px] uppercase tracking-wider font-bold">Dual Mentors</span>
+                        <span class="text-slate-200 font-semibold text-sm">112 Enlisted</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Post a challenge card -->
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-6">
+                    <div>
+                        <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="rocket" class="h-5 w-5 text-emerald-400"></i> Register New Project Challenge</h3>
+                        <p class="text-xs text-slate-400 mt-1">Submit technical problem specifications for the upcoming cohort cycle.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Project Challenge Title</label>
+                            <input type="text" id="host-new-title" placeholder="e.g. Microfluidic Multiplex PCR Prototyping" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 placeholder:text-slate-800 focus:outline-none focus:border-indigo-500 transition text-xs">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Program Track</label>
+                            <select id="host-new-track" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 focus:outline-none focus:border-indigo-500 transition text-xs">
+                                <option>Biotech & Research</option>
+                                <option>Health-Tech Startups</option>
+                                <option>CDMO Operations</option>
+                                <option>Public Health Hubs</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Challenge Parameters</label>
+                            <textarea id="host-new-desc" rows="4" placeholder="Detail baseline constraints, chemical assays involved, or programming frameworks required..." class="w-full bg-slate-950 border border-slate-800 p-3 rounded-lg text-slate-200 placeholder:text-slate-800 focus:outline-none focus:border-indigo-500 transition text-xs"></textarea>
+                        </div>
+
+                        <button onclick="registerHostChallenge()" class="w-full py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-slate-950 font-bold text-xs transition">
+                            Submit Challenge to Marketplace
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submitted Proposals Screen -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="flex items-center justify-between gap-4">
+                        <h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="users" class="text-emerald-400 h-5 w-5"></i> Review Submitted Proposals</h3>
+                        <span class="text-xs text-slate-500 font-mono">Cohort: GAP-2026-Alpha</span>
+                    </div>
+
+                    <!-- Proposal Review Cards Container -->
+                    <div id="proposal-review-cards" class="space-y-4">
+                        <!-- Filled Dynamically by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: COMMUNITY & ROADMAP ================= -->
+        <section id="section-community" class="tab-content hidden space-y-12 animate-fadeIn">
+            <div class="max-w-3xl space-y-2">
+                <h2 class="text-3xl font-extrabold flex items-center gap-2"><i data-lucide="users" class="text-emerald-400 h-8 w-8"></i> GAP Peer Ecosystem</h2>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Connecting young minds with real hands-on projects, tracking collaborative achievements during physical Demo Days, and charting expansion paths.
+                </p>
+            </div>
+
+            <!-- Success metrics highlight -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Biotech & Research</span>
+                    <h4 class="font-extrabold text-base">Ambient PCR Reagents</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Developed a chemical matrix stable at room temperatures, removing cold-chain transport bottlenecks in rural district centers. Designed by a student from Solapur.
+                    </p>
+                    <div class="pt-4 border-t border-slate-800 flex justify-between text-[11px] text-slate-500">
+                        <span>Host: <strong>Aura Biotech</strong></span>
+                        <span class="text-emerald-400">Deployed in field</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20">Public Health Hubs</span>
+                    <h4 class="font-extrabold text-base">Offline Patient Logging</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Formulated an offline, SMS-driven epidemiologic logging protocol deployed across 45 primary health sub-clinics in Gadchiroli.
+                    </p>
+                    <div class="pt-4 border-t border-slate-800 flex justify-between text-[11px] text-slate-500">
+                        <span>Host: <strong>SEARCH Foundation</strong></span>
+                        <span class="text-emerald-400 font-semibold">Active Integration</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/40 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">Health-Tech Startups</span>
+                    <h4 class="font-extrabold text-base">Digitized CDMO QA Ledger</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Migrated complex physical regulatory checklists into FDA-compliant structured database schemas. Handled by an apprentice from Aurangabad.
+                    </p>
+                    <div class="pt-4 border-t border-slate-800 flex justify-between text-[11px] text-slate-500">
+                        <span>Host: <strong>Zenith CDMO</strong></span>
+                        <span class="text-emerald-400">System Audited</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expansion Roadmap -->
+            <div class="bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-2xl space-y-6">
+                <div class="space-y-2">
+                    <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="target" class="text-emerald-400 h-5 w-5"></i> Strategic Expansion Horizon</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        While our primary cohort coordinates directly with pharma, biotech, and diagnostics, the modular dual-manager model is engineered to scale across multiple systemic fields:
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                        <h4 class="text-emerald-400 font-extrabold flex items-center gap-1.5 uppercase"><i data-lucide="trending-up" class="h-3.5 w-3.5"></i> Climate & Ecology</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Mapping decentralized carbon-sequestration profiles and forest-fire logs directly inside environmental research sectors.</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                        <h4 class="text-teal-400 font-extrabold flex items-center gap-1.5 uppercase"><i data-lucide="trending-up" class="h-3.5 w-3.5"></i> Grassroots Governance</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Structuring micro-district financial allocations and dashboard delivery workflows with municipal networks.</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                        <h4 class="text-blue-400 font-extrabold flex items-center gap-1.5 uppercase"><i data-lucide="trending-up" class="h-3.5 w-3.5"></i> Low-Carbon Mfg</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Aligning local manufacturing facilities with automated open-source CNC machinery and fabrication templates.</p>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 space-y-2">
+                        <h4 class="text-indigo-400 font-extrabold flex items-center gap-1.5 uppercase"><i data-lucide="trending-up" class="h-3.5 w-3.5"></i> Inclusive Design</h4>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Creating dynamic language localization guidelines and accessible media layouts to empower rural learning content.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 px-6 py-8 mt-12 text-slate-500 text-xs">
+        <div class="max-w-7xl w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <i data-lucide="dna" class="h-4 w-4 text-emerald-500/60"></i>
+                <span>© 2026 GAP-BioHub Project Cohort. Built to democratize life-sciences training.</span>
+            </div>
+            <div class="flex items-center gap-4 text-slate-400">
+                <span>MIT Bootcamp Inspiration (Batch 2018)</span>
+                <span>•</span>
+                <span>Gadchiroli Field-Driven Sourcing</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- System Scripts -->
+    <script>
+        // High-fidelity GSoC-style host project details
+        const INITIAL_PROJECT_MARKETPLACE = [
+            {
+                id: 'proj-1',
+                title: 'AI-Driven Small Molecule Lead Optimization',
+                host: 'Aura Biotech Labs & IISc Incubator',
+                location: 'Bengaluru / Hybrid',
+                track: 'Biotech & Research',
+                duration: '12 Weeks',
+                stipend: '₹25,000 / month',
+                difficulty: 'Advanced',
+                description: 'Develop and train machine learning models to predict ADMET properties and optimize binding affinities for target kinase inhibitors. Bridging the gap between computational chemistry and wet-lab drug discovery.',
+                prerequisites: 'Basic Python, familiarity with PyTorch or RDKit, understanding of biochemistry.',
+                mentor: 'Dr. Ramesh Adiga, Senior Lead Researcher',
+                gapMentor: 'Niraj (GAP Advisor)'
+            },
+            {
+                id: 'proj-2',
+                title: 'Microfluidic Point-of-Care Diagnostic Device Prototyping',
+                host: 'NexGen HealthTech Solutions',
+                location: 'Pune / In-Person',
+                track: 'Health-Tech Startups',
+                duration: '16 Weeks',
+                stipend: '₹30,000 / month',
+                difficulty: 'Intermediate',
+                description: 'Design, simulate, and test polymer-based microfluidic chips for rapid multiplexed detection of infectious disease biomarkers in rural community clinics.',
+                prerequisites: 'CAD modeling (SolidWorks/Fusion360), introductory fluid dynamics, biomedical instrumentation knowledge.',
+                mentor: 'Sneha Kulkarni, Head of Engineering',
+                gapMentor: 'Prof. S. Ramachandran (IIT-B)'
+            },
+            {
+                id: 'proj-3',
+                title: 'Quality Assurance & Regulatory Compliance Digitization',
+                host: 'Zenith CDMO Pharmaceuticals',
+                location: 'Hyderabad / Hybrid',
+                track: 'CDMO Operations',
+                duration: '8 Weeks',
+                stipend: '₹20,000 / month',
+                difficulty: 'Beginner-Friendly',
+                description: 'Transition historical physical batch records and chemical assay logs into digital, US-FDA compliant cloud databases. Experience real-world QA/QC pipelines.',
+                prerequisites: 'Attention to detail, basic database systems, standard pharmaceutical chemistry knowledge.',
+                mentor: 'M. Anand Rao, Director of QA',
+                gapMentor: 'Amit Joshi (Industry Lead)'
+            },
+            {
+                id: 'proj-4',
+                title: 'Community-Driven Vector-Borne Disease Tracking',
+                host: 'SEARCH Gadchiroli & Public Health Foundation',
+                location: 'Gadchiroli / In-Person (Immersive)',
+                track: 'Public Health Hubs',
+                duration: '12 Weeks',
+                stipend: 'Stipend + Field Accommodation',
+                difficulty: 'Intermediate',
+                description: 'Empower local health workers by designing an SMS-based offline epidemiologic data collection and analysis pipeline. Includes extensive rural healthcare field immersion.',
+                prerequisites: 'Passion for social impact, local language familiarity (Marathi/Gondi preferred), basic data analysis.',
+                mentor: 'Dr. Satish Bang, Clinical Coordinator',
+                gapMentor: 'Dr. Abhay Bang (Advisory Council)'
+            }
+        ];
+
+        // Global State Engine
+        let state = {
+            apiKey: '',
+            projects: [...INITIAL_PROJECT_MARKETPLACE],
+            formSubmissions: [],
+            applicantForm: {
+                fullName: '',
+                email: '',
+                city: '',
+                state: '',
+                tierType: 'tier-3',
+                projectId: 'proj-2',
+                stream: '',
+                proposalText: '',
+                livedExperience: '',
+                resumeText: ''
+            },
+            interviewState: {
+                active: false,
+                step: 'idle', // idle, generating, chatting, finished
+                questions: [],
+                currentIdx: 0,
+                messages: [],
+                evaluation: null
+            }
+        };
+
+        // On window load initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            // Load key if already cached in localStorage
+            if (localStorage.getItem('gemini_api_key')) {
+                state.apiKey = localStorage.getItem('gemini_api_key');
+                document.getElementById('api-key-input').value = state.apiKey;
+            }
+
+            renderProjects();
+            populateProjectDropdown();
+            renderProposalsList();
+            lucide.createIcons();
+        });
+
+        // Tab switcher
+        function switchTab(tabId) {
+            // Update nav styling
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('bg-slate-800', 'text-emerald-400', 'shadow-inner', 'border-slate-700');
+                tab.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-900');
+            });
+
+            const activeTabButton = document.getElementById(`tab-${tabId}`);
+            if (activeTabButton) {
+                activeTabButton.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-900');
+                activeTabButton.classList.add('bg-slate-800', 'text-emerald-400', 'shadow-inner', 'border-slate-700');
+            }
+
+            // Show sections
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show elegant toasts
+        function showToast(title, message, isError = false) {
+            const toast = document.getElementById('toast');
+            const tTitle = document.getElementById('toast-title');
+            const tMsg = document.getElementById('toast-message');
+
+            tTitle.innerText = title;
+            tMsg.innerText = message;
+
+            if (isError) {
+                toast.classList.add('border-rose-500/30');
+                toast.classList.remove('border-emerald-500/30');
+            } else {
+                toast.classList.add('border-emerald-500/30');
+                toast.classList.remove('border-rose-500/30');
+            }
+
+            toast.classList.remove('translate-y-[-20px]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-20px]', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4000);
+        }
+
+        // Modal triggers
+        function toggleApiKeyModal(show) {
+            const modal = document.getElementById('api-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function saveApiKey() {
+            const keyVal = document.getElementById('api-key-input').value.trim();
+            state.apiKey = keyVal;
+            localStorage.setItem('gemini_api_key', keyVal);
+            toggleApiKeyModal(false);
+            showToast('API Key Configured', 'Key parameters saved to local browser cache successfully!');
+        }
+
+        // Populate dynamic lists
+        function renderProjects() {
+            const container = document.getElementById('projects-container');
+            container.innerHTML = '';
+
+            state.projects.forEach(proj => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/40 border border-slate-800 hover:border-emerald-500/30 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between group";
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="text-[9px] uppercase font-bold tracking-wider px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                                ${proj.track}
+                            </span>
+                            <span class="text-xs text-emerald-400 font-semibold">${proj.stipend}</span>
+                        </div>
+
+                        <h3 class="text-lg font-bold group-hover:text-emerald-400 transition-colors">${proj.title}</h3>
+                        <p class="text-[10px] text-slate-400 flex items-center gap-1.5">
+                            <i data-lucide="target" class="h-3.5 w-3.5 text-slate-500"></i> Host Org: <span class="text-slate-200 font-medium">${proj.host}</span>
+                        </p>
+
+                        <p class="text-xs text-slate-300 leading-relaxed">${proj.description}</p>
+
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-900 space-y-1">
+                            <h4 class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Desired Prerequisites</h4>
+                            <p class="text-[11px] text-slate-300 font-mono">${proj.prerequisites}</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 text-[10px] text-slate-400">
+                            <div>
+                                <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-bold">Dual Mentor (Org)</span>
+                                <span class="text-slate-300 font-medium">${proj.mentor}</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-bold">Dual Mentor (GAP)</span>
+                                <span class="text-slate-300 font-medium">${proj.gapMentor}</span>
+                            </div>
+                        </div>
+
+                        <button onclick="applyForProject('${proj.id}')" class="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 border border-emerald-500/20 hover:border-transparent transition-all flex items-center gap-1.5">
+                            Write Proposal <i data-lucide="arrow-right" class="h-3 w-3"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function populateProjectDropdown() {
+            const select = document.getElementById('form-project-id');
+            select.innerHTML = '';
+            state.projects.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.innerText = p.title;
+                select.appendChild(opt);
+            });
+        }
+
+        function applyForProject(projId) {
+            document.getElementById('form-project-id').value = projId;
+            switchTab('apply');
+        }
+
+        // Form autofill utility for mock evaluation
+        function autofillForm() {
+            state.applicantForm = {
+                fullName: 'Nikhil Deshmukh',
+                email: 'nikhil.deshmukh24@gmail.com',
+                city: 'Amravati',
+                state: 'Maharashtra',
+                tierType: 'tier-3',
+                projectId: 'proj-2',
+                stream: 'Biomedical Engineering',
+                proposalText: 'I propose designing an optimized, cost-efficient PMMA-based microfluidic chip utilizing serpentine passive mixing structures to improve reaction velocity. By integrating this with a simple colorimetric smartphone assay reader app, we can decrease the detection limit of pathogens in blood or saliva by 30% compared to typical baseline physical assays. I have completed microfluidics simulation coursework and simulated basic flow profiles on Ansys Fluent last semester.',
+                livedExperience: 'Hailing from Amravati, I have witnessed how patients with chronic kidney disease or acute infections have to travel 150 km to Nagpur just for specialized blood tests. This motivated me to study biomedical engineering to design decentralized, ultra-low-cost diagnostics for rural primary health centers.',
+                resumeText: 'EDUCATION:\nB.Tech in Biomedical Engineering - CGPA 8.2/10\n\nPROJECTS:\n1. IoT-enabled pulse oximeter prototype using ESP32.\n2. Simulation of microchannel flow profiles using open-source CFD tools.\n\nSKILLS:\nCAD Modelling (Fusion360), MATLAB, Python (Pandas/NumPy), Microfluidic flow calculations, basic clinical diagnostic assay protocols.'
+            };
+
+            // Inject to DOM
+            document.getElementById('form-name').value = state.applicantForm.fullName;
+            document.getElementById('form-email').value = state.applicantForm.email;
+            document.getElementById('form-city').value = state.applicantForm.city;
+            document.getElementById('form-state').value = state.applicantForm.state;
+            document.getElementById('form-tier').value = state.applicantForm.tierType;
+            document.getElementById('form-project-id').value = state.applicantForm.projectId;
+            document.getElementById('form-stream').value = state.applicantForm.stream;
+            document.getElementById('form-proposal').value = state.applicantForm.proposalText;
+            document.getElementById('form-lived-experience').value = state.applicantForm.livedExperience;
+            document.getElementById('form-resume').value = state.applicantForm.resumeText;
+
+            showToast('Success', "Loaded Nikhil's sample candidate parameters!", false);
+        }
+
+        // Submitting student form
+        function submitApplication(event) {
+            event.preventDefault();
+
+            // Pull values to state
+            state.applicantForm = {
+                fullName: document.getElementById('form-name').value,
+                email: document.getElementById('form-email').value,
+                city: document.getElementById('form-city').value,
+                state: document.getElementById('form-state').value,
+                tierType: document.getElementById('form-tier').value,
+                projectId: document.getElementById('form-project-id').value,
+                stream: document.getElementById('form-stream').value,
+                proposalText: document.getElementById('form-proposal').value,
+                livedExperience: document.getElementById('form-lived-experience').value,
+                resumeText: document.getElementById('form-resume').value
+            };
+
+            // Register inside submitted list
+            state.formSubmissions.unshift({
+                id: 'sub-' + Date.now(),
+                ...state.applicantForm,
+                timestamp: new Date().toLocaleDateString(),
+                status: 'Under AI Review'
+            });
+
+            showToast('Proposal Submitted!', 'Your open-science technical proposal is successfully registered.');
+            renderProposalsList();
+            
+            // Auto switch to active Interview interface
+            switchTab('interview');
+            document.getElementById('interview-idle-state').classList.add('hidden');
+            document.getElementById('interview-active-state').classList.remove('hidden');
+            
+            startInterview();
+        }
+
+        // Call Gemini Model
+        async function callGemini(prompt, systemInstruction = '', retryCount = 0) {
+            const activeKey = state.apiKey || ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${activeKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
+
+            if (systemInstruction) {
+                payload.systemInstruction = {
+                    parts: [{ text: systemInstruction }]
+                };
+            }
+
+            try {
+                if (!activeKey) {
+                    throw new Error("API Key Missing");
+                }
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    if (response.status === 429 && retryCount < 3) {
+                        const delay = Math.pow(2, retryCount) * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return callGemini(prompt, systemInstruction, retryCount + 1);
+                    }
+                    throw new Error(`API returned status ${response.status}`);
+                }
+
+                const result = await response.json();
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!text) throw new Error("No text content returned.");
+                return JSON.parse(text);
+            } catch (error) {
+                console.warn("Gemini API missing or invalid. Utilizing local high-fidelity simulator engine:", error);
+                return generateLocalDynamicFeedback(prompt);
+            }
+        }
+
+        // Robust Local Fallback Engine for offline/keyless demo testing
+        function generateLocalDynamicFeedback(prompt) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const cleanPrompt = prompt.toLowerCase();
+                    const selectedProj = state.projects.find(p => p.id === state.applicantForm.projectId) || state.projects[0];
+                    
+                    // Question extraction request
+                    if (cleanPrompt.includes('generate') && cleanPrompt.includes('interview')) {
+                        resolve([
+                            `${state.applicantForm.fullName || 'Candidate'}, in your proposal for "${selectedProj.title}", you speak extensively on optimizing PMMA geometries. How do you design passive serpentine channels to minimize biological clotting while maintaining efficient mixture kinetics?`,
+                            `Given your lived experience in ${state.applicantForm.city || 'your region'}, what specific operational hurdles (e.g. lack of stable electricity, physical transport delays) do you expect when deploying diagnostics there, and how does your device solve them?`,
+                            `In collaborative environments, teammates often disagree on design schemas. Can you tell us about a time you handled disagreement or a major technical parameter failure?`,
+                            `If selected for GAP, how do you plan to handle feedback alignment from your Industry Mentor and Academic Advisor simultaneously?`
+                        ]);
+                    } 
+                    // Report generation request
+                    else if (cleanPrompt.includes('evaluate') || cleanPrompt.includes('score')) {
+                        resolve({
+                            overallScore: 88,
+                            metrics: {
+                                technicalGrasp: 86,
+                                socialEmpathy: 94,
+                                gritAndAdaptability: 91,
+                                communication: 84
+                            },
+                            strengths: [
+                                "Outstanding contextual design logic; passive serpentine mixers avoid high active pumping overheads.",
+                                "Extremely high social empathy sparked by lived experiences in regional district centers.",
+                                "Highly adaptive approach to design constraints under severe infrastructure limitations."
+                            ],
+                            areasForGrowth: [
+                                "Needs to detail chemical validation protocols more exhaustively.",
+                                "Ensure emergency diagnostics recovery protocols are integrated for active field failures."
+                            ],
+                            verdict: "Strong Match for GAP Stage-II Placement",
+                            mentorNote: `${state.applicantForm.fullName || 'Candidate'} exemplifies the core goals of GAP-BioHub. Despite standard resource constraints, their self-taught design mechanics and extreme grit to solve localized health challenges highlight enormous capability.`
+                        });
+                    }
+                }, 1800);
+            });
+        }
+
+        // AI Interviewer State Machine Management
+        async function startInterview() {
+            if (!state.applicantForm.fullName || !state.applicantForm.proposalText) {
+                showToast('Incomplete Form', 'Please complete and submit your profile in the Admissions Hub first!', true);
+                switchTab('apply');
+                return;
+            }
+
+            // Setup state
+            state.interviewState = {
+                active: true,
+                step: 'generating',
+                questions: [],
+                currentIdx: 0,
+                messages: [],
+                evaluation: null
+            };
+
+            document.getElementById('interview-idle-state').classList.add('hidden');
+            document.getElementById('interview-active-state').classList.remove('hidden');
+
+            const chatLogs = document.getElementById('chat-logs');
+            chatLogs.innerHTML = `
+                <div class="flex justify-center py-6">
+                    <div class="text-center space-y-3">
+                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-emerald-500"></div>
+                        <p class="text-xs text-slate-400">AI Mentor is parsing your proposal text & generating contextual challenges...</p>
+                    </div>
+                </div>
+            `;
+
+            const selectedProj = state.projects.find(p => p.id === state.applicantForm.projectId) || state.projects[0];
+
+            const prompt = `
+                Generate 4 progressive interview questions for candidate:
+                Name: ${state.applicantForm.fullName}
+                From: ${state.applicantForm.city}, ${state.applicantForm.state}
+                Tier: ${state.applicantForm.tierType}
+                Proposed Project Challenge: ${selectedProj.title}
+                Prerequisites: ${selectedProj.prerequisites}
+                Proposal details: ${state.applicantForm.proposalText}
+                Story and experience: ${state.applicantForm.livedExperience}
+                Skills/Resume: ${state.applicantForm.resumeText}
+
+                Question 1: Deep technical validation of their proposed methodologies.
+                Question 2: Resource constraint adaptation (e.g. low power, lack of local labs).
+                Question 3: Human collaborative grit, communication, and managing feedback mismatch.
+                Question 4: Empathy and vision (why they want to change regional healthcare realities).
+
+                Format your output ONLY as a valid JSON array of 4 strings. Double check that there is no markdown backticks, just raw JSON.
+            `;
+
+            const systemInstruction = "You are the head academic evaluator for the Global Apprenticeship Program. Your goal is to extract technical capability, design maturity, and grit. Return only clean JSON arrays of strings.";
+
+            const questions = await callGemini(prompt, systemInstruction);
+
+            if (Array.isArray(questions) && questions.length === 4) {
+                state.interviewState.questions = questions;
+                state.interviewState.step = 'chatting';
+                state.interviewState.messages = [
+                    { sender: 'ai', text: `Welcome, ${state.applicantForm.fullName}! I am your GAP Screening Mentor. I have reviewed your proposal for "${selectedProj.title}" and your motivating background from ${state.applicantForm.city}. Let's begin.` },
+                    { sender: 'ai', text: questions[0] }
+                ];
+                renderChat();
+            } else {
+                showToast('API Error', 'Falling back to high-fidelity simulated diagnostic flow.', true);
+                state.interviewState.questions = await generateLocalDynamicFeedback('generate interview');
+                state.interviewState.step = 'chatting';
+                state.interviewState.messages = [
+                    { sender: 'ai', text: `Welcome, ${state.applicantForm.fullName}! I am your GAP Screening Mentor. Let's begin.` },
+                    { sender: 'ai', text: state.interviewState.questions[0] }
+                ];
+                renderChat();
+            }
+        }
+
+        function renderChat() {
+            const chatLogs = document.getElementById('chat-logs');
+            chatLogs.innerHTML = '';
+
+            state.interviewState.messages.forEach(msg => {
+                const bubble = document.createElement('div');
+                bubble.className = `flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'} animate-fadeIn`;
+                bubble.innerHTML = `
+                    <div class="max-w-[85%] rounded-2xl p-4 text-xs md:text-sm leading-relaxed ${
+                        msg.sender === 'user' 
+                        ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 shadow-md' 
+                        : 'bg-slate-950 text-slate-200 border border-slate-900 shadow-sm'
+                    }">
+                        <span class="block text-[8px] font-bold uppercase tracking-widest text-slate-500 mb-1">
+                            ${msg.sender === 'user' ? 'You' : 'AI EVALUATOR'}
+                        </span>
+                        <p>${msg.text}</p>
+                    </div>
+                `;
+                chatLogs.appendChild(bubble);
+            });
+
+            // Update questions index counter
+            const idx = state.interviewState.currentIdx;
+            document.getElementById('question-counter').innerText = `Question ${idx + 1} of 4`;
+
+            // Scroll to end of chat
+            chatLogs.scrollTop = chatLogs.scrollHeight;
+        }
+
+        async function sendUserAnswer() {
+            const input = document.getElementById('chat-user-input');
+            const ansText = input.value.trim();
+            if (!ansText) return;
+
+            // Log user response
+            state.interviewState.messages.push({ sender: 'user', text: ansText });
+            input.value = '';
+            renderChat();
+
+            const nextIdx = state.interviewState.currentIdx + 1;
+            if (nextIdx < 4) {
+                state.interviewState.currentIdx = nextIdx;
+                // AI thinking state delay
+                const chatLogs = document.getElementById('chat-logs');
+                const loader = document.createElement('div');
+                loader.className = "flex justify-start items-center gap-2 text-xs text-slate-500 p-2 animate-pulse";
+                loader.id = "loader-msg";
+                loader.innerHTML = `<span></span> Analyzing response parameters...`;
+                chatLogs.appendChild(loader);
+                chatLogs.scrollTop = chatLogs.scrollHeight;
+
+                setTimeout(() => {
+                    const lNode = document.getElementById('loader-msg');
+                    if (lNode) lNode.remove();
+
+                    state.interviewState.messages.push({ 
+                        sender: 'ai', 
+                        text: state.interviewState.questions[nextIdx] 
+                    });
+                    renderChat();
+                }, 1200);
+            } else {
+                // Compile evaluation
+                finishInterviewAndEvaluate();
+            }
+        }
+
+        async function finishInterviewAndEvaluate() {
+            state.interviewState.step = 'finished';
+            document.getElementById('chat-input-block').innerHTML = `
+                <div class="w-full text-center py-2 text-xs text-emerald-400 font-semibold flex items-center justify-center gap-2">
+                    <div class="inline-block animate-spin rounded-full h-4 w-4 border-t-2 border-emerald-500"></div>
+                    Compiling multi-dimensional competency metrics...
+                </div>
+            `;
+
+            const evaluationPrompt = `
+                Evaluate candidate performance:
+                Candidate Name: ${state.applicantForm.fullName}
+                Specialization: ${state.applicantForm.stream}
+                Target Project Challenge: ${state.applicantForm.projectId}
+
+                Interview Logs:
+                ${state.interviewState.questions.map((q, idx) => {
+                    const userMsg = state.interviewState.messages.find((m, mIdx) => m.sender === 'user' && mIdx === (idx * 2 + 2));
+                    return `Q: ${q}\nA: ${userMsg ? userMsg.text : 'No reply submitted'}`;
+                }).join('\n\n')}
+
+                Output a JSON object matching this structure EXACTLY:
+                {
+                    "overallScore": number (out of 100),
+                    "metrics": {
+                        "technicalGrasp": number,
+                        "socialEmpathy": number,
+                        "gritAndAdaptability": number,
+                        "communication": number
+                    },
+                    "strengths": string[],
+                    "areasForGrowth": string[],
+                    "verdict": "Strong Match" or "Accept with Iteration" or "Requires Foundation Bootcamp",
+                    "mentorNote": string
+                }
+            `;
+
+            const resultReport = await callGemini(evaluationPrompt, "You are a world-class educational screener. Provide encouraging, highly constructive, actionable professional critiques.");
+            state.interviewState.evaluation = resultReport;
+
+            renderEvaluationReport(resultReport);
+        }
+
+        function renderEvaluationReport(report) {
+            const reportPanel = document.getElementById('report-panel');
+            
+            // Clean active chat controls
+            document.getElementById('chat-input-block').innerHTML = `
+                <div class="w-full text-center py-2 text-xs text-emerald-500 font-bold flex items-center justify-center gap-1.5">
+                    <i data-lucide="check-circle-2" class="h-4 w-4"></i> Diagnostic Session Evaluated & Synced to Host Portal
+                </div>
+            `;
+
+            // Build dynamic diagnostics card
+            reportPanel.innerHTML = `
+                <div class="bg-slate-900 border border-emerald-500/20 p-6 rounded-2xl space-y-6 animate-fadeIn shadow-2xl">
+                    <div class="text-center space-y-2">
+                        <span class="text-[9px] uppercase font-bold tracking-widest px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            ${report.verdict}
+                        </span>
+                        <div class="text-4xl font-black text-slate-100 mt-2">${report.overallScore}%</div>
+                        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Overall Alignment Rating</p>
+                    </div>
+
+                    <div class="space-y-4 pt-4 border-t border-slate-800">
+                        <h4 class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Assessed Skill Parameters</h4>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Technical Grasp & Modeling</span>
+                                    <span class="text-emerald-400 font-semibold">${report.metrics?.technicalGrasp}%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: ${report.metrics?.technicalGrasp}%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Social Empathy & Focus</span>
+                                    <span class="text-emerald-400 font-semibold">${report.metrics?.socialEmpathy}%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: ${report.metrics?.socialEmpathy}%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Grit & Resource Constraints</span>
+                                    <span class="text-emerald-400 font-semibold">${report.metrics?.gritAndAdaptability}%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: ${report.metrics?.gritAndAdaptability}%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-slate-400">Structured Communication</span>
+                                    <span class="text-emerald-400 font-semibold">${report.metrics?.communication}%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: ${report.metrics?.communication}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-4 border-t border-slate-800">
+                        <h4 class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Identified Core Strengths</h4>
+                        <ul class="space-y-1.5 text-xs">
+                            ${report.strengths?.map(s => `
+                                <li class="flex items-start gap-2 text-slate-300">
+                                    <span class="text-emerald-400 font-bold">✓</span>
+                                    <span>${s}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800 space-y-1">
+                        <h4 class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Evaluator's Executive Summary</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed italic">"${report.mentorNote}"</p>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+
+            // Link assessment to existing proposal list in Host Portal
+            if (state.formSubmissions.length > 0) {
+                state.formSubmissions[0].status = 'Evaluated';
+                state.formSubmissions[0].aiEvaluation = report;
+                renderProposalsList();
+            }
+        }
+
+        // Host Portal Actions
+        function registerHostChallenge() {
+            const title = document.getElementById('host-new-title').value.trim();
+            const track = document.getElementById('host-new-track').value;
+            const desc = document.getElementById('host-new-desc').value.trim();
+
+            if (!title || !desc) {
+                showToast('Incomplete Fields', 'Please complete challenge title and parameters descriptions.', true);
+                return;
+            }
+
+            const newProj = {
+                id: 'proj-' + Date.now(),
+                title: title,
+                host: 'Custom Private Partner Labs',
+                location: 'Remote / Virtual',
+                track: track,
+                duration: '12 Weeks',
+                stipend: '₹22,000 / month',
+                difficulty: 'Intermediate',
+                description: desc,
+                prerequisites: 'Foundational analytical pathways, research parameters logs, communication skills.',
+                mentor: 'Lead Internal Partner Coordinator',
+                gapMentor: 'Regional GAP Academic Mentor'
+            };
+
+            state.projects.push(newProj);
+            renderProjects();
+            populateProjectDropdown();
+
+            // Clean inputs
+            document.getElementById('host-new-title').value = '';
+            document.getElementById('host-new-desc').value = '';
+
+            showToast('Challenge Active!', 'Your organizational challenge was logged directly inside the student Marketplace.');
+        }
+
+        function renderProposalsList() {
+            const container = document.getElementById('proposal-review-cards');
+            container.innerHTML = '';
+
+            if (state.formSubmissions.length === 0) {
+                // Populate custom mock card for demo consistency
+                container.innerHTML = `
+                    <div class="bg-slate-900/40 border border-slate-850 p-6 rounded-2xl space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-base">Nikhil Deshmukh</h4>
+                                <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="map-pin" class="h-3.5 w-3.5 text-slate-500"></i> Amravati (Tier-3) • Gov College of Eng
+                                </p>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+                                Match: 88%
+                            </span>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-xs text-slate-300 leading-relaxed space-y-1.5">
+                            <strong class="text-slate-400 block text-[9px] uppercase tracking-wider">Candidate Proposal Summary:</strong>
+                            <p>Designing serpentine microfluidic mixing geometries to optimize pathogen reaction rates on PMMA substrates, minimizing electronic active pumping mechanisms for rural Amravati clinics.</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-900 space-y-1">
+                                <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-bold">Assigned Dual Managers</span>
+                                <div class="flex justify-between text-slate-300">
+                                    <span>Sneha K. (NexGen Labs)</span>
+                                    <span>Prof. Ramachandran (GAP)</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-xl border border-slate-900 space-y-1">
+                                <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-bold">AI Competency Diagnosis</span>
+                                <span class="text-emerald-400 font-semibold block">Strong self-taught capabilities. Lived-experience grit indicators high.</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 justify-end">
+                            <button onclick="approveOffer('Nikhil Deshmukh')" class="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition">
+                                Approve & Dispatch Offer
+                            </button>
+                            <button onclick="requestIteration('Nikhil Deshmukh')" class="px-4 py-2 text-xs font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                                Request Proposal Iteration
+                            </button>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            state.formSubmissions.forEach(sub => {
+                const projTitle = state.projects.find(p => p.id === sub.projectId)?.title || 'Custom Challenge';
+                const hasEval = sub.aiEvaluation;
+
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/40 border border-slate-800 p-6 rounded-2xl space-y-4 animate-fadeIn";
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-base">${sub.fullName}</h4>
+                            <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="h-3.5 w-3.5 text-slate-500"></i> ${sub.city} (${sub.tierType.toUpperCase()}) • ${sub.stream}
+                            </p>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+                            ${hasEval ? `AI Score: ${hasEval.overallScore}%` : 'Pending AI Diagnosis'}
+                        </span>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-900 text-xs text-slate-300 leading-relaxed space-y-1.5">
+                        <strong class="text-slate-400 block text-[9px] uppercase tracking-wider">Target Challenge: ${projTitle}</strong>
+                        <p>${sub.proposalText}</p>
+                    </div>
+
+                    ${hasEval ? `
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-900 space-y-1 text-xs">
+                            <span class="text-slate-500 block text-[8px] uppercase tracking-wider font-bold">AI Diagnostics Assessment</span>
+                            <p class="text-emerald-400 font-semibold">${hasEval.verdict} - ${hasEval.mentorNote}</p>
+                        </div>
+                    ` : ''}
+
+                    <div class="flex gap-2 justify-end">
+                        <button onclick="approveOffer('${sub.fullName}')" class="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition">
+                            Approve & Dispatch Offer
+                        </button>
+                        <button onclick="requestIteration('${sub.fullName}')" class="px-4 py-2 text-xs font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                            Request Feedback Loop
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function approveOffer(name) {
+            showToast('Offer Approved', `Direct offer contract dispatched successfully to ${name}!`, false);
+        }
+
+        function requestIteration(name) {
+            showToast('Feedback Dispatched', `Proposal review comments sent back to ${name} for iteration.`, false);
+        }
+    </script>
+</body>
+</html>
